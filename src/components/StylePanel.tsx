@@ -29,7 +29,7 @@ export function StylePanel() {
         {t.nav.openStyle}
       </button>
       {open && (
-        <div ref={panel} id="style-panel" role="dialog" aria-label={t.style.title} className="absolute end-0 top-full z-40 mt-2 w-[min(22rem,90vw)] rounded-2xl border border-line bg-surface p-4 shadow-lg">
+        <div ref={panel} id="style-panel" role="dialog" aria-label={t.style.title} className="enter enter-panel fixed inset-x-3 top-24 z-40 max-h-[80vh] overflow-y-auto rounded-2xl border border-line bg-surface p-4 shadow-lg sm:absolute sm:inset-x-auto sm:end-0 sm:top-full sm:mt-2 sm:w-[22rem]">
           <fieldset>
             <legend className="mb-2 font-bold">{t.style.theme}</legend>
             <div className="grid grid-cols-2 gap-2">

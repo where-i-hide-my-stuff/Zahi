@@ -133,7 +133,7 @@ function ProductView({ slug }: { slug: string }) {
 
           <div aria-live="polite">
             {prepared && (
-              <section className="mt-4 rounded-2xl border-2 border-accent bg-surface p-4" aria-label={t.order.preview}>
+              <section className="enter mt-4 rounded-2xl border-2 border-accent bg-surface p-4" aria-label={t.order.preview}>
                 <p className="font-bold">{t.order.ready}</p>
                 <label htmlFor="msg" className="mt-3 block text-sm font-semibold">{t.order.preview}</label>
                 <textarea id="msg" readOnly rows={8} value={prepared.message} className="mt-1 w-full rounded-xl border border-line bg-page p-3" />

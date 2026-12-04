@@ -13,7 +13,7 @@ const SHAPES: Record<ArtType, { body: string; detail?: string }> = {
 export function Art({ type, fill, label, className = '' }: { type: ArtType; fill: string; label?: string; className?: string }) {
   const s = SHAPES[type]
   return (
-    <svg viewBox="0 0 120 140" className={className} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true} focusable="false">
+    <svg viewBox="0 0 120 140" className={`art ${className}`} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true} focusable="false">
       <path d={s.body} fill={fill} stroke="var(--ink)" strokeOpacity="0.45" strokeWidth="2" strokeLinejoin="round" />
       {s.detail && <path d={s.detail} fill="none" stroke="var(--ink)" strokeOpacity="0.3" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />}
     </svg>

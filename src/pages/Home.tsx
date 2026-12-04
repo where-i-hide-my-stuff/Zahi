@@ -14,9 +14,9 @@ export default function Home() {
     <>
       <section className="grid items-center gap-6 rounded-3xl bg-surface p-6 md:grid-cols-2 md:p-10">
         <div className="min-w-0">
-          <p className="font-semibold text-accent">{t.home.heroKicker}</p>
-          <h1 className="mt-1 text-3xl font-extrabold leading-tight sm:text-4xl md:text-5xl">{brand.tagline[lang]}</h1>
-          <Link to={to('/shop')} className="mt-5 inline-flex min-h-11 items-center rounded-full bg-brand px-6 font-bold text-on-brand">{t.home.heroCta}</Link>
+          <p className="enter font-semibold text-accent">{t.home.heroKicker}</p>
+          <h1 style={{ transitionDelay: '50ms' }} className="enter mt-1 text-3xl font-extrabold leading-tight sm:text-4xl md:text-5xl">{brand.tagline[lang]}</h1>
+          <Link to={to('/shop')} style={{ transitionDelay: '100ms' }} className="enter mt-5 inline-flex min-h-11 items-center rounded-full bg-brand px-6 font-bold text-on-brand">{t.home.heroCta}</Link>
         </div>
         <div className="flex min-w-0 items-end justify-center gap-1 md:gap-2" aria-hidden="true">
           <div className="rounded-full bg-page p-2 md:p-4"><Art type="dress" fill={colorById("coral").hex} className="h-24 w-auto md:h-36" /></div>

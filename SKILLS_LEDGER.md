@@ -15,4 +15,9 @@
 | 5 | Playwright (Python, ad hoc, not the skill) | tool | Used | Browser run: Arabic RTL, dark system setting, order flow, URL decode, 404, no console errors, no horizontal overflow on 8 pages at 390 and 1280 px | Fixed hero overflow on phones |
 | 5 | shadcn/ui, Radix | library | Skipped | Not installed | Components hand-built with native radios and buttons; fewer dependencies |
 | 5 | oxlint | tool | Used | 0 errors, 13 warnings (set-state-in-effect style) | Not yet addressed |
-| 5 | Design/animation/GSAP skills | skill | Skipped | SKILL.md not opened | Motion kept to CSS transitions for now |
+| 6 | animate | skill | Used | SKILL.md opened | Chose CSS transitions, subtle level, purpose per animation |
+| 6 | make-interfaces-feel-better | skill | Used | SKILL.md opened | Press scale 0.96, named transition properties, concentric radius on product cards (rounded-3xl), tabular numbers, text-wrap balance/pretty, font smoothing |
+| 6 | choreograph, emil-design-eng, animation-performance, review-animations | skill | Skipped | SKILL.md not opened | Gap: no formal review pass yet |
+| 6 | GSAP skills | skill | Skipped | Not opened | Not needed for subtle CSS motion |
+| 6 | Playwright (Python, ad hoc) | tool | Used | Checked press = scale 0.96, swatch scale 1.06, reduced motion removes movement, 6 themes switch, no console errors | Found and fixed style panel overflowing off-screen on phones |
+| 6 | audit-suite, UI Design Review | plugin | Not enabled | Catalog shows them off | Not used |
