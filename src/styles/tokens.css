@@ -1,0 +1,69 @@
+/* ALL colors live here, as CSS variables. Add a style = add one [data-theme] block.
+   Default theme is "coral" (light), even if the device is in dark mode. */
+:root,
+[data-theme='coral'] {
+  --page: #fffaf4;
+  --surface: #ffffff;
+  --ink: #231f2e;
+  --muted: #5b5568;
+  --brand: #c8431f;
+  --on-brand: #ffffff;
+  --accent: #1f7a68;
+  --line: #e6dccf;
+  --focus: #231f2e;
+}
+[data-theme='violet'] {
+  --page: #fff9e8;
+  --surface: #ffffff;
+  --ink: #1a1a2e;
+  --muted: #55556b;
+  --brand: #5b2be0;
+  --on-brand: #ffffff;
+  --accent: #e0357a; /* decorative / large only: 4.0:1 on page */
+  --line: #eadfbd;
+  --focus: #1a1a2e;
+}
+[data-theme='plum'] {
+  --page: #f3fbf7;
+  --surface: #ffffff;
+  --ink: #2b1b3a;
+  --muted: #5c4b6b;
+  --brand: #7a1f5c;
+  --on-brand: #ffffff;
+  --accent: #0b7f63;
+  --line: #d3e6dc;
+  --focus: #2b1b3a;
+}
+[data-theme='soft'] {
+  --page: #fbf8f4;
+  --surface: #ffffff;
+  --ink: #3b3642;
+  --muted: #625c6b;
+  --brand: #a04a33;
+  --on-brand: #ffffff;
+  --accent: #326b5e;
+  --line: #e8e0d8;
+  --focus: #3b3642;
+}
+[data-theme='contrast'] {
+  --page: #ffffff;
+  --surface: #ffffff;
+  --ink: #000000;
+  --muted: #1f1f1f;
+  --brand: #003cc8;
+  --on-brand: #ffffff;
+  --accent: #006b3c;
+  --line: #000000;
+  --focus: #000000;
+}
+[data-theme='night'] {
+  --page: #14121a;
+  --surface: #1e1b26;
+  --ink: #f5f2fa;
+  --muted: #b9b3c6;
+  --brand: #ff8a65;
+  --on-brand: #1a1218;
+  --accent: #5fd0b5;
+  --line: #3a3547;
+  --focus: #f5f2fa;
+}
