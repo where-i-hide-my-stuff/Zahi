@@ -1,0 +1,25 @@
+import { Link } from 'react-router-dom'
+import { Art } from './Art'
+import { categoryById, colorById, isFullySoldOut } from '../data/catalog'
+import type { Product } from '../data/types'
+import { formatPrice, useLang, useLocalePath, useT } from '../app/lang'
+
+export function ProductCard({ p, wide = false }: { p: Product; wide?: boolean }) {
+  const lang = useLang()
+  const t = useT()
+  const to = useLocalePath()
+  const art = categoryById(p.category)!.art
+  const soldOut = isFullySoldOut(p)
+  return (
+    <Link to={to(`/product/${p.slug}`)} className={`group block rounded-2xl border border-line bg-surface p-3 ${wide ? 'sm:col-span-2' : ''}`}>
+      <div className={`flex items-center justify-center rounded-xl bg-page ${wide ? 'h-48 sm:h-56' : 'h-40 sm:h-48'}`}>
+        <Art type={art} fill={colorById(p.colors[0]).hex} className="h-[85%] w-auto" />
+      </div>
+      <div className="mt-3 flex items-start justify-between gap-2">
+        <h3 className="line-clamp-2 min-w-0 text-base font-semibold">{p.name[lang]}</h3>
+        <span className="shrink-0 font-bold" dir="ltr">{formatPrice(lang, p.priceUsd)}</span>
+      </div>
+      <p className="mt-1 text-sm text-muted">{t.card.colorsCount(p.colors.length)}{soldOut ? ` · ${t.card.unavailable}` : ''}</p>
+    </Link>
+  )
+}
