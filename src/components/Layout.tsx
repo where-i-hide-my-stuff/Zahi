@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { StylePanel } from './StylePanel'
+import { DevDataToggle } from './DevDataToggle'
 import { brand } from '../data/brand'
 import { switchedPath, useLang, useLocalePath, useT } from '../app/lang'
 
@@ -18,8 +19,8 @@ export function Layout() {
   return (
     <>
       <a href="#main" className="skip-link rounded-lg bg-brand px-4 py-2 text-on-brand">{t.skip}</a>
-      <p className="bg-ink px-4 py-2 text-center text-sm text-page">{t.demoBanner}</p>
       <header className="border-b border-line bg-surface">
+        <p className="bg-ink px-4 py-2 text-center text-sm text-page">{t.demoBanner}</p>
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2">
           <Link to={to('/')} className="inline-flex min-h-11 items-center gap-1 text-2xl font-extrabold" aria-label={brand.name[lang]}>
             {brand.name[lang]}<span aria-hidden="true" className="inline-block h-2.5 w-2.5 rounded-full bg-accent" />
@@ -27,9 +28,9 @@ export function Layout() {
           <nav aria-label={t.nav.menu} className="hidden md:block">
             {items.map(([p, label]) => <NavLink key={p} to={to(p)} end={p === '/'} className={link}>{label}</NavLink>)}
           </nav>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <StylePanel />
-            <Link to={switchedPath(lang, pathname) + search} className="inline-flex min-h-11 items-center rounded-full border border-line px-4 font-semibold" lang={lang === 'ar' ? 'en' : 'ar'} hrefLang={lang === 'ar' ? 'en' : 'ar'} aria-label={t.nav.languageLabel}>{t.nav.language}</Link>
+            <Link to={switchedPath(lang, pathname) + search} className="inline-flex min-h-11 items-center rounded-full border border-line px-4 font-semibold" lang={lang === 'ar' ? 'en' : 'ar'} hrefLang={lang === 'ar' ? 'en' : 'ar'}>{t.nav.language}</Link>
             <button type="button" className="min-h-11 rounded-full border border-line px-4 font-semibold md:hidden" aria-expanded={menu} aria-controls="mobile-nav" onClick={() => setMenu((m) => !m)}>{t.nav.menu}</button>
           </div>
         </div>
@@ -50,6 +51,7 @@ export function Layout() {
           <p className="mt-2 text-sm text-muted">{t.footer.note}</p>
         </div>
       </footer>
+      {import.meta.env.DEV && <DevDataToggle />}
     </>
   )
 }

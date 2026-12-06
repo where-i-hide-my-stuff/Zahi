@@ -132,7 +132,7 @@ export default function Shop() {
             </div>
           ) : (
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
-              {list.map((p, i) => <ProductCard key={p.slug} p={p} wide={i % 7 === 0 && list.length > 3} />)}
+              {list.map((p, i) => <ProductCard key={p.slug} p={p} as="h2" wide={i % 7 === 0 && list.length > 3} />)}
             </div>
           )}
         </section>

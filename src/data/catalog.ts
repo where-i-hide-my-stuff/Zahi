@@ -1,7 +1,9 @@
 // Editable catalog. DEMO CONTENT: 18 demo products. Prices are USD.
 import { colorSchema, productSchema, type Category, type Collection, type Color, type Product } from './types'
+import { devData, devMode, worstColors } from './worstcase'
 
 export const colors: Color[] = [
+  ...(import.meta.env.DEV && devMode() === 'worst' ? worstColors : []),
   { id: 'sun', name: { ar: 'أصفر شمسي', en: 'Sun yellow' }, hex: '#f2b01e' },
   { id: 'coral', name: { ar: 'مرجاني', en: 'Coral' }, hex: '#e8604c' },
   { id: 'teal', name: { ar: 'تيل', en: 'Teal' }, hex: '#1f9e89' },
@@ -51,7 +53,7 @@ const rows: Row[] = [
 ]
 
 // Validated at load time: a typo in this file fails loudly instead of breaking the page.
-export const products: Product[] = rows.map(([slug, ar, en, category, cols, priceUsd, clr, unavailable]) => {
+const demoProducts: Product[] = rows.map(([slug, ar, en, category, cols, priceUsd, clr, unavailable]) => {
   const cat = categories.find((c) => c.id === category)
   if (!cat) throw new Error(`Unknown category: ${category}`)
   return productSchema.parse({
@@ -59,6 +61,7 @@ export const products: Product[] = rows.map(([slug, ar, en, category, cols, pric
     priceUsd, colors: clr, sizes: S, unavailable, isDemo: true,
   })
 })
+export const products: Product[] = devData(demoProducts, devMode())
 colors.forEach((c) => colorSchema.parse(c))
 products.forEach((p) => p.colors.forEach((id) => { if (!colors.some((c) => c.id === id)) throw new Error(`Unknown color ${id} in ${p.slug}`) }))
 

@@ -21,3 +21,8 @@
 | 6 | GSAP skills | skill | Skipped | Not opened | Not needed for subtle CSS motion |
 | 6 | Playwright (Python, ad hoc) | tool | Used | Checked press = scale 0.96, swatch scale 1.06, reduced motion removes movement, 6 themes switch, no console errors | Found and fixed style panel overflowing off-screen on phones |
 | 6 | audit-suite, UI Design Review | plugin | Not enabled | Catalog shows them off | Not used |
+| 7 | Skill comparison (search_skills + available list) | tool | Used | Compared audit-as-a11y-eng, ui-ux-pro-max, web-design-guidelines, impeccable | Chose audit-as-a11y-eng (focused checklist) + break-ui (worst-case method); others skipped as broader or overlapping |
+| 7 | audit-as-a11y-eng | skill | Used | SKILL.md opened; keyboard walkthrough and ARIA checks run | Verified tab order, focus, live regions; docs/PHASE-7-ACCESSIBILITY.md |
+| 7 | break-ui | skill | Used | SKILL.md opened; `src/data/worstcase.ts` and dev-only toggle | Found overflow at large text, sold-out product gap; fixed |
+| 7 | axe-core | tool | Used | 150 runs, 0 violations after fixes | Fixed landmark, link name, heading order, accent contrast |
+| 7 | audit-suite lens skills | note | Correction | The 10 audit lens skills are in my skill list even though the plugin card showed "not enabled" | Earlier statement that they were unavailable was wrong |

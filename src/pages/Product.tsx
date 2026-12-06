@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { Art } from '../components/Art'
 import { brand } from '../data/brand'
-import { categoryById, colorById, isAvailable, products } from '../data/catalog'
+import { categoryById, colorById, isAvailable, isFullySoldOut, products } from '../data/catalog'
 import { buildMessage, buildUrl, configuredNumber } from '../lib/whatsapp'
 import { formatPrice, useLang, useLocalePath, usePageMeta, useT } from '../app/lang'
 import NotFound from './NotFound'
@@ -29,6 +29,7 @@ function ProductView({ slug }: { slug: string }) {
   const colorRef = useRef<HTMLFieldSetElement>(null)
   const number = configuredNumber()
   const configured = number.length > 0
+  const soldOut = isFullySoldOut(p)
   const art = categoryById(p.category)!.art
 
   const change = (fn: () => void) => { fn(); setPrepared(null); setError(''); setCopyMsg('') }
@@ -68,16 +69,16 @@ function ProductView({ slug }: { slug: string }) {
     <>
       <Link to={to('/shop')} className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">{t.product.back}</Link>
       <div className="mt-2 grid gap-6 md:grid-cols-2">
-        <div className="flex items-center justify-center rounded-3xl bg-surface p-6">
+        <div className="flex min-w-0 items-center justify-center rounded-3xl bg-surface p-6">
           <Art type={art} fill={chosenColor ? chosenColor.hex : 'var(--line)'} label={`${p.name[lang]}${chosenColor ? ` - ${chosenColor.name[lang]}` : ''}`} className="h-72 w-auto md:h-96" />
         </div>
-        <div>
+        <div className="min-w-0">
           <p className="text-sm font-semibold text-muted">{brand.demoLabel[lang]}</p>
-          <h1 className="text-3xl font-extrabold">{p.name[lang]}</h1>
+          <h1 className="text-3xl font-extrabold [overflow-wrap:anywhere]">{p.name[lang]}</h1>
           <p className="mt-1 text-2xl font-bold" dir="ltr">{formatPrice(lang, p.priceUsd)}</p>
           <p className="mt-2 text-muted">{p.description[lang]}</p>
 
-          <fieldset ref={sizeRef} className="mt-5">
+          <fieldset ref={sizeRef} className="mt-5 min-w-0">
             <legend className="mb-2 font-bold">{t.product.size}</legend>
             <div className="flex flex-wrap gap-2">
               {p.sizes.map((s) => (
@@ -90,7 +91,7 @@ function ProductView({ slug }: { slug: string }) {
             </div>
           </fieldset>
 
-          <fieldset ref={colorRef} className="mt-5">
+          <fieldset ref={colorRef} className="mt-5 min-w-0">
             <legend className="mb-2 font-bold">{t.product.color}</legend>
             <div className="flex flex-wrap gap-3">
               {p.colors.map((c) => {
@@ -124,9 +125,10 @@ function ProductView({ slug }: { slug: string }) {
           </p>
 
           {error && <p role="alert" className="mt-3 rounded-xl border-2 border-brand bg-surface p-3 font-semibold">{error}</p>}
+          {soldOut && <p className="mt-3 rounded-xl border border-line bg-surface p-3 font-semibold">{t.card.unavailable}</p>}
           {!configured && <p className="mt-3 rounded-xl border border-line bg-surface p-3">{t.order.notConfigured}</p>}
 
-          <button type="button" className="key pop mt-4 min-h-12 w-full rounded-full bg-brand px-6 text-lg font-bold text-on-brand disabled:cursor-not-allowed disabled:opacity-50" disabled={!configured} onClick={prepare}>
+          <button type="button" className="key pop mt-4 min-h-12 w-full rounded-full bg-brand px-6 text-lg font-bold text-on-brand disabled:cursor-not-allowed disabled:opacity-50" disabled={!configured || soldOut} onClick={prepare}>
             {t.product.prepare}
           </button>
           <p className="mt-2 text-sm text-muted">{t.order.demoNote}</p>

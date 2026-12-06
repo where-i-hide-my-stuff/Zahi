@@ -28,8 +28,8 @@ export function SizeGuide() {
       <div className="mt-4 overflow-x-auto rounded-2xl border border-line bg-surface">
         <table className="w-full text-center">
           <caption className="sr-only">{d.title} ({lang === 'ar' ? 'سم' : 'cm'})</caption>
-          <thead><tr>{d.cols.map((c) => <th key={c} scope="col" className="border-b border-line p-3">{c}</th>)}</tr></thead>
-          <tbody>{ROWS.map(([s, a, b, c]) => <tr key={s}><th scope="row" className="p-3" dir="ltr">{s}</th><td className="p-3" dir="ltr">{a}</td><td className="p-3" dir="ltr">{b}</td><td className="p-3" dir="ltr">{c}</td></tr>)}</tbody>
+          <thead><tr>{d.cols.map((c) => <th key={c} scope="col" className="border-b border-line p-2 sm:p-3">{c}</th>)}</tr></thead>
+          <tbody>{ROWS.map(([s, a, b, c]) => <tr key={s}><th scope="row" className="p-2 sm:p-3" dir="ltr">{s}</th><td className="p-2 sm:p-3" dir="ltr">{a}</td><td className="p-2 sm:p-3" dir="ltr">{b}</td><td className="p-2 sm:p-3" dir="ltr">{c}</td></tr>)}</tbody>
         </table>
       </div>
       <p className="mt-3">{d.note}</p>
